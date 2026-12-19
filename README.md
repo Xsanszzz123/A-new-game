@@ -3,8 +3,6 @@
 A small 2D space shooter written in Java (Swing).
 Move your ship, shoot the falling aliens, and don't let them get past you.
 
-![Gameplay](a_new_game_control/screenshots/gameplay.gif)
-
 ## How to play
 
 | Key | Action |
@@ -22,16 +20,14 @@ Move your ship, shoot the falling aliens, and don't let them get past you.
 You need Java 17 or newer.
 
 ```bash
-cd a_new_game_control
 javac *.java
 java Game
 ```
-
-Run them from inside the `a_new_game_control` folder so the game can find `bullet.png`.
+Run them from the project folder so the game can find `bullet.png`.
 
 ## Files
 
-All game files are in the `a_new_game_control` folder.
+All game files are in the project folder.
 
 | File | What it does |
 |---|---|
@@ -41,9 +37,3 @@ All game files are in the `a_new_game_control` folder.
 | `Bullet.java` | Bullets fired by the player (drawn with `bullet.png`) |
 | `Enemy.java` | The falling aliens |
 | `bullet.png` | Bullet image |
-| `web/index.html` | Browser version of the same game. Open it in any browser to play |
-
-## Screenshots
-
-![In game](a_new_game_control/screenshots/screenshot.png)
-![Game over](a_new_game_control/screenshots/gameover.png)
