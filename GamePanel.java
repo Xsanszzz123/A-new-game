@@ -110,9 +110,9 @@ final class GamePanel extends JPanel {
             return;
         }
         frame++;
-        player.update(PANEL_WIDTH, PANEL_HEIGHT);
+        player.update(PANEL_WIDTH, PANEL_HEIGHT);   //player position
 
-        if (fireCooldown > 0) {
+        if (fireCooldown > 0) {     //condition for shooting bullet,have cooldown
             fireCooldown--;
         }
         if (firing && fireCooldown == 0) {
@@ -122,7 +122,7 @@ final class GamePanel extends JPanel {
             fireCooldown = FIRE_COOLDOWN;
         }
 
-        int spawnInterval = Math.max(20, 60 - score / 50);
+        int spawnInterval = Math.max(20, 60 - score / 50);  //Initial spawn interval is 60,it decreased until 20 as score increase
         if (++spawnTimer >= spawnInterval) {
             spawnTimer = 0;
             int x = random.nextInt(PANEL_WIDTH - Enemy.SIZE);
@@ -130,28 +130,28 @@ final class GamePanel extends JPanel {
             enemies.add(new Enemy(x, speed));
         }
 
-        for (Bullet bullet : bullets) {
+        for (Bullet bullet : bullets) { 
             bullet.update();
         }
         bullets.removeIf(Bullet::isOffScreen);
 
         Rectangle playerBounds = player.getBounds();
         Iterator<Enemy> enemyIterator = enemies.iterator();
-        while (enemyIterator.hasNext()) {
+        while (enemyIterator.hasNext()) {       //loop across all enemy existing,each enemy is dependently
             Enemy enemy = enemyIterator.next();
             enemy.update();
             Rectangle enemyBounds = enemy.getBounds();
 
             Bullet hitBullet = null;
             for (Bullet bullet : bullets) {
-                if (bullet.getBounds().intersects(enemyBounds)) {
-                    hitBullet = bullet;
+                if (bullet.getBounds().intersects(enemyBounds)) {   //hit detection
+                    hitBullet = bullet;     //if hitted the bullet,that bullet will be removed
                     break;
                 }
             }
             if (hitBullet != null) {
                 bullets.remove(hitBullet);
-                enemyIterator.remove();
+                enemyIterator.remove();     
                 score += 10;
                 continue;
             }
@@ -173,7 +173,7 @@ final class GamePanel extends JPanel {
         g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
 
-        drawStars(g);
+        drawStars(g);       //paintComponent()>>object.draw(g)
         player.draw(g);
         for (Bullet bullet : bullets) {
             bullet.draw(g);
@@ -182,7 +182,7 @@ final class GamePanel extends JPanel {
             enemy.draw(g);
         }
 
-        g.setColor(Color.WHITE);
+        g.setColor(Color.WHITE);        //showing varibles
         g.setFont(new Font("SansSerif", Font.BOLD, 18));
         g.drawString("Score: " + score, 12, 24);
         g.drawString("Lives: " + lives, PANEL_WIDTH - 90, 24);
@@ -200,7 +200,7 @@ final class GamePanel extends JPanel {
         }
     }
 
-    private void drawStars(Graphics2D g) {
+    private void drawStars(Graphics2D g) {      //star background
         g.setColor(new Color(255, 255, 255, 120));
         for (int i = 0; i < 60; i++) {
             int x = (i * 137) % PANEL_WIDTH;
