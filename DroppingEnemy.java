@@ -44,7 +44,7 @@ public class DroppingEnemy extends Enemy {
     @Override
     public void draw(Graphics g, ImageObserver observer) {
         if (ENEMY_IMAGE != null) {
-            g.drawImage(ENEMY_IMAGE, enemyX, enemyY, 50, 25, observer);
+            g.drawImage(ENEMY_IMAGE, enemyX, enemyY, 130, 100, observer);
         } else {
             g.setColor(new Color(40, 200, 80));
             g.fillRect(enemyX, enemyY, SIZE, SIZE);
