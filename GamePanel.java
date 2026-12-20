@@ -17,6 +17,8 @@ final class GamePanel extends JPanel {
     static final int PANEL_WIDTH = 800;
     static final int PANEL_HEIGHT = 600;
     private static final int FIRE_COOLDOWN = 10;
+    private static final double BULLET_SPREAD_ANGLE = Math.toRadians(5);
+    private static final Color BULLET_COLOR = Color.RED;
 
     private final Timer timer;
 
@@ -30,6 +32,8 @@ final class GamePanel extends JPanel {
     private boolean firing;
     private int fireCooldown;
     private int spawnTimer;
+    private int waveTimer;
+    private int wavecount;
     private long frame;
 
     GamePanel() {
@@ -70,6 +74,7 @@ final class GamePanel extends JPanel {
         firing = false;
         fireCooldown = 0;
         spawnTimer = 0;
+        waveTimer = 0;
         frame = 0;
     }
 
@@ -115,9 +120,11 @@ final class GamePanel extends JPanel {
             fireCooldown--;
         }
         if (firing && fireCooldown == 0) {
-            bullets.add(new Bullet(
-                    player.playerX + Player.WIDTH / 2 - Bullet.WIDTH / 2,
-                    player.playerY - Bullet.HEIGHT));
+            int bulletX = player.playerX + Player.WIDTH / 2 - Bullet.WIDTH / 2;
+            int bulletY = player.playerY - Bullet.HEIGHT;
+            bullets.add(new Bullet(bulletX, bulletY, 0, BULLET_COLOR));
+            bullets.add(new Bullet(bulletX, bulletY, -BULLET_SPREAD_ANGLE, BULLET_COLOR));
+            bullets.add(new Bullet(bulletX, bulletY, BULLET_SPREAD_ANGLE, BULLET_COLOR));
             fireCooldown = FIRE_COOLDOWN;
         }
 
@@ -130,7 +137,7 @@ final class GamePanel extends JPanel {
         for (Bullet bullet : bullets) { 
             bullet.update();
         }
-        bullets.removeIf(Bullet::isOffScreen);
+        bullets.removeIf(bullet -> bullet.isOffScreen(PANEL_WIDTH, PANEL_HEIGHT));
 
         Ellipse2D.Double playerHitbox = player.getHitbox();
         Iterator<Enemy> enemyIterator = enemies.iterator();
@@ -148,12 +155,15 @@ final class GamePanel extends JPanel {
             }
             if (hitBullet != null) {
                 bullets.remove(hitBullet);
-                enemyIterator.remove();     
-                score += 10;
+                if (enemy.takeDamage()) {
+                    enemyIterator.remove();
+                    score += 10;
+                }
                 continue;
             }
             if (enemy.isOffScreen(PANEL_HEIGHT)) {
                 enemyIterator.remove();
+                continue;
             }
             if (playerHitbox.intersects(enemyBounds)) {
                 enemyIterator.remove();

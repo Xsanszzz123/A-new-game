@@ -5,11 +5,11 @@ import java.util.Random;
 
 public class DroppingEnemy extends Enemy {
     static final int SIZE = 36;
-
     private static final Random RANDOM = new Random();
+    static final int HP = 5;
 
     private DroppingEnemy(int x, int speed) {
-        super(x, -SIZE, speed);
+        super(x, -SIZE, speed,HP);
     }
 
     public static DroppingEnemy spawn(int panelWidth, int score) {

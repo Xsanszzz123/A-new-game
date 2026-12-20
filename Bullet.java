@@ -1,7 +1,9 @@
+import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Image;
 import java.awt.Rectangle;
 import java.io.File;
+import java.util.Objects;
 import javax.swing.ImageIcon;
 
 public class Bullet {
@@ -12,12 +14,22 @@ public class Bullet {
     // loaded once and shared by every bullet
     private static final Image bulletImage = loadImage();
 
-    int bulletX;
-    int bulletY;
+    private double bulletX;
+    private double bulletY;
+    private final double velocityX;
+    private final double velocityY;
+    private Color color;
 
     public Bullet(int x, int y) {
+        this(x, y, 0.0, Color.RED);
+    }
+
+    public Bullet(int x, int y, double angleRadians, Color color) {
         bulletX = x;
         bulletY = y;
+        velocityX = Math.sin(angleRadians) * SPEED;
+        velocityY = -Math.cos(angleRadians) * SPEED;
+        this.color = Objects.requireNonNull(color, "color");
     }
 
     private static Image loadImage() {
@@ -30,23 +42,39 @@ public class Bullet {
     }
 
     public void update() {
-        bulletY -= SPEED;
+        bulletX += velocityX;
+        bulletY += velocityY;
     }
 
-    public boolean isOffScreen() {
-        return bulletY + HEIGHT < 0;
+    public boolean isOffScreen(int panelWidth, int panelHeight) {
+        return bulletX + WIDTH < 0 || bulletX > panelWidth
+                || bulletY + HEIGHT < 0 || bulletY > panelHeight;
     }
 
     public Rectangle getBounds() {
-        return new Rectangle(bulletX, bulletY, WIDTH, HEIGHT);
+        return new Rectangle(
+                (int) Math.round(bulletX),
+                (int) Math.round(bulletY),
+                WIDTH,
+                HEIGHT);
+    }
+
+    public Color getColor() {
+        return color;
+    }
+
+    public void setColor(Color color) {
+        this.color = Objects.requireNonNull(color, "color");
     }
 
     public void draw(Graphics g) {
-        if (bulletImage != null) {
-            g.drawImage(bulletImage, bulletX, bulletY, WIDTH, HEIGHT, null);
+        int drawX = (int) Math.round(bulletX);
+        int drawY = (int) Math.round(bulletY);
+        if (bulletImage != null && Color.RED.equals(color)) {
+            g.drawImage(bulletImage, drawX, drawY, WIDTH, HEIGHT, null);
         } else {
-            g.setColor(java.awt.Color.RED);
-            g.fillOval(bulletX, bulletY, WIDTH, HEIGHT);
+            g.setColor(color);
+            g.fillOval(drawX, drawY, WIDTH, HEIGHT);
         }
     }
 }

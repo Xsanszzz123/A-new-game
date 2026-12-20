@@ -8,7 +8,7 @@ Move your ship, shoot the falling aliens, and don't let them get past you.
 | Key | Action |
 |---|---|
 | Arrow keys / WASD | Move the ship |
-| Space (hold) | Shoot |
+| Space (hold) | Shoot a three-bullet spread |
 | R | Restart after game over |
 
 - Each alien you hit is worth **10 points**.
@@ -34,7 +34,7 @@ All game files are in the project folder.
 | `Game.java` | Opens the window and starts the game |
 | `GamePanel.java` | Game loop, keyboard input, enemy spawn timing, collisions, score, lives, game over |
 | `Player.java` | The player's ship, movement, and circular hitbox |
-| `Bullet.java` | Bullets fired by the player (drawn with `bullet.png`) |
+| `Bullet.java` | Angled, color-customizable bullets fired by the player |
 | `Enemy.java` | Abstract enemy behavior |
 | `DroppingEnemy.java` | Falling alien behavior and its spawn logic |
 | `bullet.png` | Bullet image |
