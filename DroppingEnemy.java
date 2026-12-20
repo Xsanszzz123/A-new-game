@@ -8,7 +8,7 @@ import java.util.Random;
 import javax.swing.ImageIcon;
 
 public class DroppingEnemy extends Enemy {
-    static final int SIZE = 36;
+    static final int SIZE = 400;
     private static final Random RANDOM = new Random();
     static final int HP = 5;
     private static final Image ENEMY_IMAGE = loadImage();
@@ -44,7 +44,7 @@ public class DroppingEnemy extends Enemy {
     @Override
     public void draw(Graphics g, ImageObserver observer) {
         if (ENEMY_IMAGE != null) {
-            g.drawImage(ENEMY_IMAGE, enemyX, enemyY, SIZE, SIZE, observer);
+            g.drawImage(ENEMY_IMAGE, enemyX, enemyY, 50, 25, observer);
         } else {
             g.setColor(new Color(40, 200, 80));
             g.fillRect(enemyX, enemyY, SIZE, SIZE);
