@@ -1,35 +1,24 @@
-import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Rectangle;
 
-public class Enemy {
-    static final int SIZE = 36;
+public abstract class Enemy {
+    protected int enemyX;
+    protected int enemyY;
+    protected final int speed;
 
-    int enemyX;
-    int enemyY;
-    int speed;
-
-    public Enemy(int x, int speed) {
+    public Enemy(int x, int y, int speed) {
         this.enemyX = x;
-        this.enemyY = -SIZE;
+        this.enemyY = y;
         this.speed = speed;
     }
 
-    public void update() {
-        enemyY += speed;
-    }
+    public abstract void update();
 
-    public Rectangle getBounds() {
-        return new Rectangle(enemyX, enemyY, SIZE, SIZE);
-    }
+    public abstract Rectangle getBounds();
 
-    public void draw(Graphics g) {
-        g.setColor(new Color(40, 200, 80));
-        g.fillRect(enemyX, enemyY, SIZE, SIZE);
-        // eyes
-        g.setColor(Color.BLACK);
-        g.fillRect(enemyX + 8, enemyY + 10, 6, 6);
-        g.fillRect(enemyX + SIZE - 14, enemyY + 10, 6, 6);
-        g.fillRect(enemyX + 8, enemyY + 24, SIZE - 16, 4);
+    public abstract void draw(Graphics g);
+
+    public boolean isOffScreen(int panelHeight) {
+        return getBounds().y > panelHeight;
     }
 }

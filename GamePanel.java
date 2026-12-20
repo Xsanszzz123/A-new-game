@@ -7,9 +7,9 @@ import java.awt.Rectangle;
 import java.awt.RenderingHints;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
+import java.awt.geom.Ellipse2D;
 import java.util.ArrayList;
 import java.util.Iterator;
-import java.util.Random;
 import javax.swing.JPanel;
 import javax.swing.Timer;
 
@@ -18,7 +18,6 @@ final class GamePanel extends JPanel {
     static final int PANEL_HEIGHT = 600;
     private static final int FIRE_COOLDOWN = 10;
 
-    private final Random random = new Random();
     private final Timer timer;
 
     private Player player;
@@ -125,9 +124,7 @@ final class GamePanel extends JPanel {
         int spawnInterval = Math.max(20, 60 - score / 50);  //Initial spawn interval is 60,it decreased until 20 as score increase
         if (++spawnTimer >= spawnInterval) {
             spawnTimer = 0;
-            int x = random.nextInt(PANEL_WIDTH - Enemy.SIZE);
-            int speed = 2 + random.nextInt(2) + score / 200;
-            enemies.add(new Enemy(x, speed));
+            enemies.add(DroppingEnemy.spawn(PANEL_WIDTH, score));
         }
 
         for (Bullet bullet : bullets) { 
@@ -135,7 +132,7 @@ final class GamePanel extends JPanel {
         }
         bullets.removeIf(Bullet::isOffScreen);
 
-        Rectangle playerBounds = player.getBounds();
+        Ellipse2D.Double playerHitbox = player.getHitbox();
         Iterator<Enemy> enemyIterator = enemies.iterator();
         while (enemyIterator.hasNext()) {       //loop across all enemy existing,each enemy is dependently
             Enemy enemy = enemyIterator.next();
@@ -155,8 +152,10 @@ final class GamePanel extends JPanel {
                 score += 10;
                 continue;
             }
-
-            if (enemyBounds.intersects(playerBounds) || enemy.enemyY > PANEL_HEIGHT) {
+            if (enemy.isOffScreen(PANEL_HEIGHT)) {
+                enemyIterator.remove();
+            }
+            if (playerHitbox.intersects(enemyBounds)) {
                 enemyIterator.remove();
                 lives--;
                 if (lives <= 0) {

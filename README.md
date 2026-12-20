@@ -23,7 +23,7 @@ You need Java 17 or newer.
 javac *.java
 java Game
 ```
-Run them from the project folder so the game can find `bullet.png`.
+Run them from the project folder so the game can find `bullet.png` and, if present, `player.png`.
 
 ## Files
 
@@ -32,8 +32,10 @@ All game files are in the project folder.
 | File | What it does |
 |---|---|
 | `Game.java` | Opens the window and starts the game |
-| `GamePanel.java` | Game loop, keyboard input, spawning, collisions, score, lives, game over |
-| `Player.java` | The player's ship and its movement |
+| `GamePanel.java` | Game loop, keyboard input, enemy spawn timing, collisions, score, lives, game over |
+| `Player.java` | The player's ship, movement, and circular hitbox |
 | `Bullet.java` | Bullets fired by the player (drawn with `bullet.png`) |
-| `Enemy.java` | The falling aliens |
+| `Enemy.java` | Abstract enemy behavior |
+| `DroppingEnemy.java` | Falling alien behavior and its spawn logic |
 | `bullet.png` | Bullet image |
+| `player.png` | Optional player image |
