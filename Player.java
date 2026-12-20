@@ -9,7 +9,7 @@ public class Player {
     static final int WIDTH = 50;
     static final int HEIGHT = 50;
     static final int SPEED = 6;
-    private static final int HITBOX_DIAMETER = 12;
+    private static final int HITBOX_DIAMETER = 5;
     private static final Image PLAYER_IMAGE = loadImage();
 
     int playerX = 375;
@@ -55,8 +55,10 @@ public class Player {
         }
 
         Ellipse2D.Double hitbox = getHitbox();
-        g.setColor(new Color(255, 60, 60, 180));
-        g.drawOval((int) hitbox.x, (int) hitbox.y, HITBOX_DIAMETER, HITBOX_DIAMETER);
+        g.setColor(new Color(255, 255, 255, 255));
+        g.fillOval((int) hitbox.x, (int) hitbox.y+2, HITBOX_DIAMETER, HITBOX_DIAMETER);
+        g.setColor(new Color(0, 0, 0, 255));
+        g.drawOval((int) hitbox.x, (int) hitbox.y+2, HITBOX_DIAMETER+1, HITBOX_DIAMETER+1);
     }
 }
 
