@@ -188,7 +188,7 @@ final class GamePanel extends JPanel {
             bullet.draw(g);
         }
         for (Enemy enemy : enemies) {
-            enemy.draw(g);
+            enemy.draw(g, this);
         }
 
         g.setColor(Color.WHITE);        //showing varibles

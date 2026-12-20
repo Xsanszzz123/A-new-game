@@ -1,5 +1,6 @@
 import java.awt.Graphics;
 import java.awt.Rectangle;
+import java.awt.image.ImageObserver;
 
 public abstract class Enemy {
     protected int enemyX;
@@ -18,7 +19,7 @@ public abstract class Enemy {
 
     public abstract Rectangle getBounds();
 
-    public abstract void draw(Graphics g);
+    public abstract void draw(Graphics g, ImageObserver observer);
 
     public boolean takeDamage() {
         hp--;

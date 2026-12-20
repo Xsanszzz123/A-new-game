@@ -1,12 +1,17 @@
 import java.awt.Color;
 import java.awt.Graphics;
+import java.awt.Image;
 import java.awt.Rectangle;
+import java.awt.image.ImageObserver;
+import java.io.File;
 import java.util.Random;
+import javax.swing.ImageIcon;
 
 public class DroppingEnemy extends Enemy {
     static final int SIZE = 36;
     private static final Random RANDOM = new Random();
     static final int HP = 5;
+    private static final Image ENEMY_IMAGE = loadImage();
 
     private DroppingEnemy(int x, int speed) {
         super(x, -SIZE, speed,HP);
@@ -22,6 +27,14 @@ public class DroppingEnemy extends Enemy {
     public void update() {
         enemyY += speed;    //for increasing y,the enemy goes down
     }
+    private static Image loadImage() {
+        File imageFile = new File("oiia-cat.gif");
+        if (imageFile.isFile()) {
+            return new ImageIcon(imageFile.getPath()).getImage();
+        }
+        java.net.URL url = DroppingEnemy.class.getResource("oiia-cat.gif");
+        return url != null ? new ImageIcon(url).getImage() : null;
+    }
 
     @Override
     public Rectangle getBounds() {
@@ -29,12 +42,16 @@ public class DroppingEnemy extends Enemy {
     }
 
     @Override
-    public void draw(Graphics g) {
-        g.setColor(new Color(40, 200, 80));
-        g.fillRect(enemyX, enemyY, SIZE, SIZE);
-        g.setColor(Color.BLACK);
-        g.fillRect(enemyX + 8, enemyY + 10, 6, 6);
-        g.fillRect(enemyX + SIZE - 14, enemyY + 10, 6, 6);
-        g.fillRect(enemyX + 8, enemyY + 24, SIZE - 16, 4);
+    public void draw(Graphics g, ImageObserver observer) {
+        if (ENEMY_IMAGE != null) {
+            g.drawImage(ENEMY_IMAGE, enemyX, enemyY, SIZE, SIZE, observer);
+        } else {
+            g.setColor(new Color(40, 200, 80));
+            g.fillRect(enemyX, enemyY, SIZE, SIZE);
+            g.setColor(Color.BLACK);
+            g.fillRect(enemyX + 8, enemyY + 10, 6, 6);
+            g.fillRect(enemyX + SIZE - 14, enemyY + 10, 6, 6);
+            g.fillRect(enemyX + 8, enemyY + 24, SIZE - 16, 4);
+        }
     }
 }

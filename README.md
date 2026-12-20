@@ -37,5 +37,6 @@ All game files are in the project folder.
 | `Bullet.java` | Angled, color-customizable bullets fired by the player |
 | `Enemy.java` | Abstract enemy behavior |
 | `DroppingEnemy.java` | Falling alien behavior and its spawn logic |
+| `oiia-cat.gif` | Animated image used for dropping enemies |
 | `bullet.png` | Bullet image |
 | `player.png` | Optional player image |
