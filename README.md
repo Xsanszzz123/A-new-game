@@ -12,7 +12,7 @@ Move your ship, shoot the falling aliens, and don't let them get past you.
 | R | Restart after game over |
 
 - Each alien you hit is worth **10 points**.
-- You have **3 lives**. You lose one when an alien hits your ship or reaches the bottom of the screen.
+- You have **3 lives**. You lose one when an alien hits you.
 - Aliens spawn faster and fall faster as your score goes up.
 
 ## How to run
